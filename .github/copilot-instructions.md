@@ -24,7 +24,7 @@
   plus the android/ios/maccatalyst heads of both, the net10 band builds `net10.0`,
   `net10.0-android36.0`, `net10.0-ios26.0`, `net10.0-maccatalyst26.0`. `DatadogNet.Maui` also ships
   windows heads and no neutral asset.
-- OS floors: iOS 12.2 (Swift ABI), Android API 23 (androidx.savedstate 1.4.0, not the .aars' 21),
+- OS floors: iOS 15.0 (dd-sdk-ios 3.23), Android API 23 (androidx.savedstate 1.4.0, not the .aars' 21),
   Mac Catalyst 15.0.
 
 ## Build and verify
