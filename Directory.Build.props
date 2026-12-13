@@ -9,7 +9,7 @@
       versioned package sets:
 
         DatadogNet.iOS      2.30.2.2   -> dd-sdk-ios     2.30.2
-        DatadogNet.Android  2.26.3.1   -> dd-sdk-android 2.26.3
+        DatadogNet.Android  2.26.3.2   -> dd-sdk-android 2.26.3
 
       Those two never move in lock-step: Datadog releases the iOS and Android SDKs on separate
       cadences and the version numbers have never matched. A façade therefore has to pick one line
@@ -27,7 +27,7 @@
       docs/native-surface.md.
     -->
     <DatadogNativeVersion>2.30.2</DatadogNativeVersion>
-    <DatadogBindingRevision>1</DatadogBindingRevision>
+    <DatadogBindingRevision>2</DatadogBindingRevision>
     <VersionPrefix>$(DatadogNativeVersion).$(DatadogBindingRevision)</VersionPrefix>
 
     <!--
@@ -38,13 +38,12 @@
       a build break in somebody's app rather than here.
 
       The iOS pin is 2.30.2.2 rather than .1 because .1 cannot trace at all: DDTracer.Shared throws
-      InvalidCastException on first use, and it is the only way to reach a tracer. The Android pin
-      stays at 2.26.3.1 - the improvements made there alongside it are conveniences this repository
-      can do without, so requiring a rebuild for them would be gratuitous. See
+      InvalidCastException on first use, and it is the only way to reach a tracer. Android 2.26.3.2
+      supplies the attribute, RUM session and tracing helpers used by the Android head. See
       docs/upstream-changes.md.
     -->
     <DatadogNetiOSVersion>2.30.2.2</DatadogNetiOSVersion>
-    <DatadogNetAndroidVersion>2.26.3.1</DatadogNetAndroidVersion>
+    <DatadogNetAndroidVersion>2.26.3.2</DatadogNetAndroidVersion>
     <DatadogAndroidNativeVersion>2.26.3</DatadogAndroidNativeVersion>
   </PropertyGroup>
 
