@@ -1,6 +1,5 @@
-using Com.Datadog.Android;
+using Com.Datadog.Android.Trace;
 using IO.Opentracing;
-using IO.Opentracing.Propagation;
 using IO.Opentracing.Util;
 
 namespace DatadogNet;
@@ -74,37 +73,12 @@ internal sealed class AndroidTracerAdapter : IDatadogTracer
     {
         ArgumentNullException.ThrowIfNull(span);
 
-        var headers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-
-        if (span is not AndroidSpan native || !GlobalTracer.IsRegistered)
+        if (span is AndroidSpan native && GlobalTracer.IsRegistered)
         {
-            return headers;
+            return GlobalTracer.Get()!.InjectHeaders(native.Native);
         }
 
-        // One call writes every header type the tracer was configured with - the formats are a
-        // property of AndroidTracer rather than of the writer, which is the reverse of iOS, where
-        // each format needs its own writer.
-        //
-        // A HeaderCollector rather than the SDK's own TextMapInjectAdapter: that adapter's
-        // constructor takes an IDictionary<string, string>, which the binding marshals by *copying*
-        // into a fresh java.util.HashMap. The Java side then writes the headers into the copy, the
-        // managed dictionary never sees them, and injection silently produces nothing. Implementing
-        // ITextMapInject makes the SDK call back into managed code instead.
-        var carrier = new HeaderCollector(headers);
-
-        GlobalTracer.Get()!.Inject(
-            native.Native.Context(),
-            IFormat.Builtin.TextMapInject!,
-            carrier);
-
-        return headers;
-    }
-
-    /// <summary>Collects injected headers straight into a managed dictionary.</summary>
-    private sealed class HeaderCollector(IDictionary<string, string> headers)
-        : Java.Lang.Object, ITextMapInject
-    {
-        public void Put(string key, string value) => headers[key] = value;
+        return new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
     }
 }
 
@@ -128,56 +102,12 @@ internal sealed class AndroidSpan(ISpan native) : IDatadogSpan
 
     public void SetTag(string key, bool value) => Native.SetTag(key, value);
 
-    public void SetError(Exception exception)
-    {
-        ArgumentNullException.ThrowIfNull(exception);
+    public void SetError(Exception exception) => Native.SetError(exception);
 
-        SetError(
-            exception.GetType().FullName ?? exception.GetType().Name,
-            exception.Message,
-            exception.ToString());
-    }
+    public void SetError(string kind, string message, string? stack = null) =>
+        Native.SetError(kind, message, stack);
 
-    public void SetError(string kind, string message, string? stack = null)
-    {
-        // io.opentracing has no setError; the Datadog convention is these four log fields, which
-        // dd-trace turns into the span's error facets. dd-sdk-ios has a real setErrorWithKind, so
-        // this is where the two SDKs' tracing APIs differ most.
-        Native.SetTag("error", true);
-
-        var fields = new Dictionary<string, object?>
-        {
-            ["event"] = "error",
-            ["error.kind"] = kind,
-            ["message"] = message,
-        };
-
-        if (stack is not null)
-        {
-            fields["stack"] = stack;
-        }
-
-        Log(fields);
-    }
-
-    public void Log(IReadOnlyDictionary<string, object?> fields)
-    {
-        ArgumentNullException.ThrowIfNull(fields);
-
-        // io.opentracing.Span.log takes Map<String, ?>, which the binding projects as
-        // IDictionary<string, object> rather than the IDictionary<string, Java.Lang.Object> every
-        // Datadog API takes - so DatadogAttributes' output is re-boxed one level up rather than
-        // passed through. The values are already Java objects; only the dictionary type differs.
-        var converted = DatadogAttributes.From(fields);
-        var carrier = new Dictionary<string, object>(converted.Count);
-
-        foreach (var pair in converted)
-        {
-            carrier[pair.Key] = pair.Value;
-        }
-
-        Native.Log(carrier);
-    }
+    public void Log(IReadOnlyDictionary<string, object?> fields) => Native.Log(fields);
 
     public IDisposable Activate()
     {

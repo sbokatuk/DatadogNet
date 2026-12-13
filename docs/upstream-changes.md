@@ -7,9 +7,7 @@ than worked around here, because every one of them is something a plain .NET And
 hits too — the façade only found them first, by being the first thing to call both SDKs through the
 same shape.
 
-They are **uncommitted working-tree changes** in each local repository, on top of the `v2.30.2.1`
-and `v2.26.3.1` trees respectively — left uncommitted so the commit message and branch are yours to
-choose.
+Both sets of changes shipped in the package versions listed below.
 
 | Repository | Change | Ships in |
 | --- | --- | --- |
@@ -27,9 +25,7 @@ choose.
 | Android | `StopResourceWithError` overload that guards a non-null Kotlin parameter | `2.26.3.2` |
 
 The iOS changes are **required**: without the first one there is no tracing on iOS at all, so this
-repository pins `DatadogNet.iOS 2.30.2.2`. The Android changes are conveniences — the façade carries
-its own equivalents and still pins `2.26.3.1`, because requiring a rebuild for ergonomics would be
-gratuitous. It will pick up `2.26.3.2` at the next revision and shed them.
+repository pins `DatadogNet.iOS 2.30.2.2`. The Android façade uses the published 2.26.3.2 helpers for individual attributes, RUM session IDs and OpenTracing spans.
 
 ---
 

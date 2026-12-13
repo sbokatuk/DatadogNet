@@ -60,8 +60,8 @@ exceptions are reported — on both platforms.
 
 ## Packages
 
-Four packages. The version is `<dd-sdk-ios version>.<binding revision>` — `2.30.2.1` is dd-sdk-ios
-**2.30.2**, binding revision **1**, and the Android side of the same release is dd-sdk-android
+Four packages. The version is `<dd-sdk-ios version>.<binding revision>` — `2.30.2.2` is dd-sdk-ios
+**2.30.2**, binding revision **2**, and the Android side of the same release is dd-sdk-android
 **2.26.3**.
 
 > **Why one version names one SDK.** Datadog releases the iOS and Android SDKs on separate cadences
@@ -79,8 +79,8 @@ Four packages. The version is `<dd-sdk-ios version>.<binding revision>` — `2.3
 Most apps need one or two lines:
 
 ```xml
-<PackageReference Include="DatadogNet.Maui" Version="2.30.2.1" />
-<PackageReference Include="DatadogNet.CrashReporting" Version="2.30.2.1" />
+<PackageReference Include="DatadogNet.Maui" Version="2.30.2.2" />
+<PackageReference Include="DatadogNet.CrashReporting" Version="2.30.2.2" />
 ```
 
 **Target frameworks.** `DatadogNet`, `DatadogNet.CrashReporting` and `DatadogNet.WebView` ship
@@ -101,7 +101,7 @@ A multi-headed app guards that one reference:
 
 ```xml
 <ItemGroup Condition="'$([MSBuild]::GetTargetPlatformIdentifier($(TargetFramework)))' == 'android' or '$([MSBuild]::GetTargetPlatformIdentifier($(TargetFramework)))' == 'ios'">
-  <PackageReference Include="DatadogNet.Maui" Version="2.30.2.1" />
+  <PackageReference Include="DatadogNet.Maui" Version="2.30.2.2" />
 </ItemGroup>
 ```
 
@@ -156,7 +156,7 @@ constraint: the .NET 9 band builds `net8.0-ios18.0` outright.
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="DatadogNet.Maui" Version="2.30.2.1" />
+  <PackageReference Include="DatadogNet.Maui" Version="2.30.2.2" />
 </ItemGroup>
 ```
 
@@ -438,7 +438,7 @@ same order, apart from the middle image level above.
 ## How this repository works
 
 ```
-nuget.org: DatadogNet.iOS 2.30.2.2        nuget.org: DatadogNet.Android 2.26.3.1
+nuget.org: DatadogNet.iOS 2.30.2.2        nuget.org: DatadogNet.Android 2.26.3.2
         │  (dd-sdk-ios 2.30.2)                    │  (dd-sdk-android 2.26.3)
         └──────────────┬──────────────────────────┘
                        ▼
@@ -501,19 +501,16 @@ the .NET 10 band builds net10.
 dotnet test tests/DatadogNet.PackageTests
 ```
 
-> **Until `DatadogNet.iOS 2.30.2.2` is on nuget.org**, restore needs it in the local `artifacts/`
-> feed: build it from the `maui-facade-improvements` branch of that repository and copy the packages
-> across. It is pinned because 2.30.2.1 cannot trace at all — see
-> [`docs/upstream-changes.md`](docs/upstream-changes.md).
+Restore resolves both platform bindings from nuget.org.
 
 Run the device checks against the packed packages:
 
 ```bash
-./.github/scripts/run-simulator-tests.sh 2.30.2.1 net8.0-ios18.0
+./.github/scripts/run-simulator-tests.sh 2.30.2.2 net8.0-ios18.0
 ```
 
 ```bash
-./.github/scripts/run-emulator-tests.sh 2.30.2.1 net8.0-android34.0
+./.github/scripts/run-emulator-tests.sh 2.30.2.2 net8.0-android34.0
 ```
 
 Any of the six platform target frameworks works. CI runs net8 and net10 — the oldest asset set, and
@@ -558,7 +555,7 @@ is a two-line edit and a test run. The exception is a major: see the note on 3.x
 
 ## Releasing
 
-Tag it. `v2.30.2.1` builds, tests, publishes all four packages to nuget.org via trusted publishing,
+Tag it. `v2.30.2.2` builds, tests, publishes all four packages to nuget.org via trusted publishing,
 and creates a GitHub release.
 
 Pull requests publish a `-beta.<pr>.<run>` prerelease of the whole set.

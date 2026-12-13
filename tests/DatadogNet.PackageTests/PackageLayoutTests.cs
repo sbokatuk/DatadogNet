@@ -119,13 +119,10 @@ public class PackageLayoutTests
 
         foreach (var tfm in Packages.ExpectedTargetFrameworks("DatadogNet").Where(t => t.Contains("android")))
         {
-            var declared = groups[tfm].Select(d => d.Id).ToHashSet();
-
             foreach (var binding in Packages.AndroidBindingDependencies)
             {
-                Assert.True(
-                    declared.Contains(binding),
-                    $"DatadogNet ({tfm}) does not depend on {binding}.");
+                var dependency = Assert.Single(groups[tfm], d => d.Id == binding);
+                Assert.Equal("2.26.3.2", dependency.Version);
             }
         }
     }
