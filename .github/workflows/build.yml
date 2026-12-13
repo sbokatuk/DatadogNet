@@ -103,6 +103,10 @@ jobs:
       - name: Pack all packages
         run: ./build/BuildNugets.sh "${{ inputs.version }}"
 
+      - name: Run unit tests
+        if: ${{ inputs.verify }}
+        run: dotnet test tests/DatadogNet.UnitTests --logger 'trx;LogFileName=unit-tests.trx'
+
       - name: Validate packages
         if: ${{ inputs.verify }}
         env:
