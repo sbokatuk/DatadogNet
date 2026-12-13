@@ -8,9 +8,9 @@
       This repository binds nothing itself. It is a cross-platform façade over three independently
       versioned package sets:
 
-        DatadogNet.iOS      3.14.0.x   -> dd-sdk-ios     3.14.0
-        DatadogNet.Android  3.12.1.x   -> dd-sdk-android 3.12.1
-        DatadogNet.Mac      3.14.0.x   -> dd-sdk-ios     3.14.0, built for Mac Catalyst
+        DatadogNet.iOS      3.15.0.x   -> dd-sdk-ios     3.15.0
+        DatadogNet.Android  3.17.0.x   -> dd-sdk-android 3.17.0
+        DatadogNet.Mac      3.15.0.x   -> dd-sdk-ios     3.15.0, built for Mac Catalyst
 
       These never move in lock-step: Datadog releases the iOS and Android SDKs on separate
       cadences and the version numbers have never matched. A façade therefore has to pick one line
@@ -27,8 +27,8 @@
       into one namespace per module. See docs/upgrade-to-3x.md for the full diff and
       docs/native-surface.md for what is covered.
     -->
-    <DatadogNativeVersion>3.14.0</DatadogNativeVersion>
-    <DatadogBindingRevision>7</DatadogBindingRevision>
+    <DatadogNativeVersion>3.15.0</DatadogNativeVersion>
+    <DatadogBindingRevision>1</DatadogBindingRevision>
     <VersionPrefix>$(DatadogNativeVersion).$(DatadogBindingRevision)</VersionPrefix>
 
     <!--
@@ -58,9 +58,9 @@
       docs/device-arm64-missing-objc-class-symbols.md. Nothing in the managed layer needs .5, but
       no consumer of this façade can ship to hardware below it.
     -->
-    <DatadogNetiOSVersion>3.14.0.5</DatadogNetiOSVersion>
-    <DatadogNetAndroidVersion>3.12.1.4</DatadogNetAndroidVersion>
-    <DatadogAndroidNativeVersion>3.12.1</DatadogAndroidNativeVersion>
+    <DatadogNetiOSVersion>3.15.0.1</DatadogNetiOSVersion>
+    <DatadogNetAndroidVersion>3.17.0.1</DatadogNetAndroidVersion>
+    <DatadogAndroidNativeVersion>3.17.0</DatadogAndroidNativeVersion>
 
     <!--
       The Mac Catalyst binding package set, from the DatadogNet.Mac repository. Same native SDK as
@@ -70,7 +70,7 @@
       implementation to be honest about what it calls into; the fourth component is each
       repository's own.
     -->
-    <DatadogNetMacVersion>3.14.0.4</DatadogNetMacVersion>
+    <DatadogNetMacVersion>3.15.0.1</DatadogNetMacVersion>
   </PropertyGroup>
 
   <!--
