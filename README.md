@@ -3,7 +3,7 @@
 [![NuGet](https://img.shields.io/nuget/v/DatadogNet?label=nuget)](https://www.nuget.org/packages/DatadogNet)
 [![release](https://github.com/sbokatuk/DatadogNet/actions/workflows/release.yml/badge.svg)](https://github.com/sbokatuk/DatadogNet/actions/workflows/release.yml)
 [![Targets: net8.0 | net9.0 | net10.0](https://img.shields.io/badge/targets-net8.0%20%7C%20net9.0%20%7C%20net10.0-512BD4)](#packages)
-[![dd-sdk-ios 3.15.0](https://img.shields.io/badge/dd--sdk--ios-3.15.0-632CA6)](https://github.com/DataDog/dd-sdk-ios/releases/tag/3.15.0)
+[![dd-sdk-ios 3.23.0](https://img.shields.io/badge/dd--sdk--ios-3.23.0-632CA6)](https://github.com/DataDog/dd-sdk-ios/releases/tag/3.23.0)
 [![dd-sdk-android 3.17.0](https://img.shields.io/badge/dd--sdk--android-3.17.0-632CA6)](https://github.com/DataDog/dd-sdk-android/releases/tag/3.17.0)
 [![Licence: MIT AND Apache-2.0](https://img.shields.io/badge/licence-MIT%20AND%20Apache--2.0-green)](#licence)
 
@@ -61,8 +61,8 @@ exceptions are reported — on both platforms.
 
 ## Packages
 
-Six packages. The version is `<dd-sdk-ios version>.<binding revision>` — `3.15.0.1` is dd-sdk-ios
-**3.15.0**, binding revision **1**, and the Android side of the same release is dd-sdk-android
+Six packages. The version is `<dd-sdk-ios version>.<binding revision>` — `3.23.0.1` is dd-sdk-ios
+**3.23.0**, binding revision **1**, and the Android side of the same release is dd-sdk-android
 **3.17.0**.
 
 > **Why one version names one SDK.** Datadog releases the iOS and Android SDKs on separate cadences
@@ -81,8 +81,8 @@ Six packages. The version is `<dd-sdk-ios version>.<binding revision>` — `3.15
 Most apps need one or two lines:
 
 ```xml
-<PackageReference Include="DatadogNet.Maui" Version="3.15.0.1" />
-<PackageReference Include="DatadogNet.CrashReporting" Version="3.15.0.1" />
+<PackageReference Include="DatadogNet.Maui" Version="3.23.0.1" />
+<PackageReference Include="DatadogNet.CrashReporting" Version="3.23.0.1" />
 ```
 
 **Target frameworks.** `DatadogNet`, `DatadogNet.Extensions.DependencyInjection`,
@@ -158,7 +158,7 @@ constraint: the .NET 9 band builds `net8.0-ios18.0` outright.
 > inertia: **the net8 heads are dropped in the first release after .NET 8 itself leaves support
 > on 10 November 2026**, in step with all three binding repositories.
 
-**Minimum OS**: Android API **23**, iOS **12.2**.
+**Minimum OS**: Android API **23**, iOS **15.0**.
 
 > The dd-sdk-android `.aar` manifests declare API 21, and `DatadogNet.Android`'s README records
 > that as the floor. It is not reachable: those `.aar`s depend on an AndroidX generation in which
@@ -173,7 +173,7 @@ silently:
 
 | DatadogNet | dd-sdk-ios | dd-sdk-android | DatadogNet.iOS pin | DatadogNet.Android pin | DatadogNet.Mac pin | .NET | Minimum OS |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 3.15.0.1 | 3.15.0 | 3.17.0 | 3.15.0.1 | 3.17.0.1 | 3.15.0.1 | net8 · net9 · net10 | Android 23 · iOS 12.2 · macCatalyst 15.0 (macOS 12) |
+| 3.23.0.1 | 3.23.0 | 3.17.0 | 3.23.0.1 | 3.17.0.1 | 3.23.0.1 | net8 · net9 · net10 | Android 23 · iOS 15.0 · macCatalyst 15.0 (macOS 12) |
 
 Earlier lines are on the [releases page](https://github.com/sbokatuk/DatadogNet/releases), each
 with the same numbers in its notes.
@@ -184,13 +184,13 @@ with the same numbers in its notes.
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="DatadogNet.Maui" Version="3.15.0.1" />
+  <PackageReference Include="DatadogNet.Maui" Version="3.23.0.1" />
 </ItemGroup>
 ```
 
 ```xml
 <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">23</SupportedOSPlatformVersion>
-<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">12.2</SupportedOSPlatformVersion>
+<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
 ```
 
 **Without MAUI** — a plain .NET Android or iOS app, a background service, or any
@@ -470,7 +470,7 @@ platform.
 The façade hides the API differences. It does not pretend the platforms are identical, and these are
 the places where they are not.
 
-| | Android (dd-sdk-android 3.17.0) | iOS (dd-sdk-ios 3.15.0) |
+| | Android (dd-sdk-android 3.17.0) | iOS (dd-sdk-ios 3.23.0) |
 | --- | --- | --- |
 | **Crash reporting** | JVM crashes are built in and on by default (`CrashReportsEnabled`), which covers an unhandled .NET exception. `DatadogNet.CrashReporting` adds native (NDK) crashes. | Nothing is built in. Without `DatadogNet.CrashReporting` an iOS app reports no crashes at all. |
 | **`ImagePrivacy.MaskContentImages`** | Masks images larger than roughly 100×100 dp. | Masks images not bundled with the app. |
@@ -512,8 +512,8 @@ order, apart from the middle image level above.
 ## How this repository works
 
 ```
-nuget.org: DatadogNet.iOS 3.15.0.1   DatadogNet.Android 3.17.0.1   DatadogNet.Mac 3.15.0.1
-        │  (dd-sdk-ios 3.15.0)          │  (dd-sdk-android 3.17.0)     │  (dd-sdk-ios 3.15.0,
+nuget.org: DatadogNet.iOS 3.23.0.1   DatadogNet.Android 3.17.0.1   DatadogNet.Mac 3.23.0.1
+        │  (dd-sdk-ios 3.23.0)          │  (dd-sdk-android 3.17.0)     │  (dd-sdk-ios 3.23.0,
         │                               │                              │   built for Catalyst)
         └───────────────────────────────┼──────────────────────────────┘
                                         ▼
@@ -528,7 +528,7 @@ nuget.org: DatadogNet.iOS 3.15.0.1   DatadogNet.Android 3.17.0.1   DatadogNet.Ma
 ```
 
 Nothing native is bound here and nothing is downloaded: all three platform package sets come from
-nuget.org, each pinned to a single version. The pin is what NuGet calls a minimum — `>= 3.15.0.1`
+nuget.org, each pinned to a single version. The pin is what NuGet calls a minimum — `>= 3.23.0.1`
 in the packed nuspec, not an exact requirement — and default resolution lands exactly on it. The
 pin exists because this layer calls into the hand-written convenience APIs in the binding
 repositories — `RumMonitorExtensions`, `DDRUMMonitor.Ergonomics` and friends — which no
@@ -599,11 +599,11 @@ dotnet test tests/DatadogNet.PackageTests
 Run the device checks against the packed packages:
 
 ```bash
-./.github/scripts/run-simulator-tests.sh 3.15.0.1 net8.0-ios18.0
+./.github/scripts/run-simulator-tests.sh 3.23.0.1 net8.0-ios18.0
 ```
 
 ```bash
-./.github/scripts/run-emulator-tests.sh 3.15.0.1 net8.0-android34.0
+./.github/scripts/run-emulator-tests.sh 3.23.0.1 net8.0-android34.0
 ```
 
 Any of the six platform target frameworks works. CI runs net8 and net10 — the oldest asset set, and
@@ -648,7 +648,7 @@ is a two-line edit and a test run. The exception is a major: see the note on 3.x
 
 ## Releasing
 
-Tag it. `v3.15.0.1` builds, tests, publishes all six packages to nuget.org via trusted publishing,
+Tag it. `v3.23.0.1` builds, tests, publishes all six packages to nuget.org via trusted publishing,
 and creates a GitHub release.
 
 Pull requests publish a `-beta.<pr>.<run>` prerelease of the whole set.
@@ -681,7 +681,7 @@ SDK's automatic instrumentation sees `HttpClient`; see [HTTP](#http).
 **`Undefined symbols for architecture arm64: "_OBJC_CLASS_$_DD…"` building for a real iPhone.**
 The prebuilt dd-sdk-ios device slices ship without static Objective-C registration for 41 classes,
 so every iOS device link failed while simulator builds worked. Fixed in the DatadogNet.iOS binding
-packages 3.14.0.5 and is present in the pinned 3.15.0.1 packages — so restoring `DatadogNet` pulls the fix in.
+packages 3.14.0.5 and is present in the pinned 3.23.0.1 packages — so restoring `DatadogNet` pulls the fix in.
 See [docs/device-arm64-missing-objc-class-symbols.md](docs/device-arm64-missing-objc-class-symbols.md).
 
 **Traces do not continue into my backend.** The host is not in `FirstPartyHosts`, which is an

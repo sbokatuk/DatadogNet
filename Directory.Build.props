@@ -8,9 +8,9 @@
       This repository binds nothing itself. It is a cross-platform façade over three independently
       versioned package sets:
 
-        DatadogNet.iOS      3.15.0.x   -> dd-sdk-ios     3.15.0
+        DatadogNet.iOS      3.23.0.x   -> dd-sdk-ios     3.23.0
         DatadogNet.Android  3.17.0.x   -> dd-sdk-android 3.17.0
-        DatadogNet.Mac      3.15.0.x   -> dd-sdk-ios     3.15.0, built for Mac Catalyst
+        DatadogNet.Mac      3.23.0.x   -> dd-sdk-ios     3.23.0, built for Mac Catalyst
 
       These never move in lock-step: Datadog releases the iOS and Android SDKs on separate
       cadences and the version numbers have never matched. A façade therefore has to pick one line
@@ -27,7 +27,7 @@
       into one namespace per module. See docs/upgrade-to-3x.md for the full diff and
       docs/native-surface.md for what is covered.
     -->
-    <DatadogNativeVersion>3.15.0</DatadogNativeVersion>
+    <DatadogNativeVersion>3.23.0</DatadogNativeVersion>
     <DatadogBindingRevision>1</DatadogBindingRevision>
     <VersionPrefix>$(DatadogNativeVersion).$(DatadogBindingRevision)</VersionPrefix>
 
@@ -58,7 +58,7 @@
       docs/device-arm64-missing-objc-class-symbols.md. Nothing in the managed layer needs .5, but
       no consumer of this façade can ship to hardware below it.
     -->
-    <DatadogNetiOSVersion>3.15.0.1</DatadogNetiOSVersion>
+    <DatadogNetiOSVersion>3.23.0.1</DatadogNetiOSVersion>
     <DatadogNetAndroidVersion>3.17.0.1</DatadogNetAndroidVersion>
     <DatadogAndroidNativeVersion>3.17.0</DatadogAndroidNativeVersion>
 
@@ -70,7 +70,7 @@
       implementation to be honest about what it calls into; the fourth component is each
       repository's own.
     -->
-    <DatadogNetMacVersion>3.15.0.1</DatadogNetMacVersion>
+    <DatadogNetMacVersion>3.23.0.1</DatadogNetMacVersion>
   </PropertyGroup>
 
   <!--
@@ -161,8 +161,7 @@
 
   <PropertyGroup>
     <!--
-      12.2 on iOS because the Datadog frameworks are Swift and use the OS-provided Swift runtime,
-      which is only ABI-stable from 12.2.
+      15.0 on iOS because the device and simulator frameworks in dd-sdk-ios 3.23.0 declare this floor.
 
       API 23 on Android, and NOT the 21 the dd-sdk-android .aar manifests declare. Those .aars do
       say 21, but they depend on an AndroidX generation that does not: androidx.savedstate 1.4.0
@@ -181,7 +180,7 @@
       It forces the library in and, as the error itself says, may fail at runtime instead - which is
       a worse trade for the two API levels it buys.
     -->
-    <DatadogSupportedIosVersion>12.2</DatadogSupportedIosVersion>
+    <DatadogSupportedIosVersion>15.0</DatadogSupportedIosVersion>
     <DatadogSupportedAndroidVersion>23</DatadogSupportedAndroidVersion>
     <!--
       15.0 (macOS 12) on Mac Catalyst, matching the DatadogNet.Mac binding packages: it is both

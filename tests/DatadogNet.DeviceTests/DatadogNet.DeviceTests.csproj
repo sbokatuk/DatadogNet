@@ -5,9 +5,7 @@
       Which of the packages' target frameworks to exercise. Overriding TargetFramework directly on
       the command line breaks restore, so it goes through a property of our own.
 
-      One project with two heads, not two projects: the point of this suite is that the same checks
-      compile and pass on both platforms, and two projects sharing a linked file would make it
-      possible for one of them to drift.
+      The iOS, Mac Catalyst and Android heads share the same façade checks.
     -->
     <DatadogDeviceTargetFramework Condition=" '$(DatadogDeviceTargetFramework)' == '' ">net9.0-ios18.0</DatadogDeviceTargetFramework>
     <TargetFramework>$(DatadogDeviceTargetFramework)</TargetFramework>
@@ -26,7 +24,7 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
-    <SupportedOSPlatformVersion>12.2</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion>$(DatadogSupportedIosVersion)</SupportedOSPlatformVersion>
     <!--
       The checks report through stdout, which the runner streams back with `simctl launch` in
       console-pty mode. Quietening the Mono logger keeps that stream to the test output rather than
@@ -46,6 +44,10 @@
       testing quite the same thing.
     -->
     <UseInterpreter>true</UseInterpreter>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">
+    <SupportedOSPlatformVersion>$(DatadogSupportedMacCatalystVersion)</SupportedOSPlatformVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
@@ -92,10 +94,9 @@
     <PackageReference Include="Xamarin.AndroidX.SavedState" Version="1.4.0" />
   </ItemGroup>
 
-  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' Or $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">
     <Compile Include="Platforms/iOS/**/*.cs" />
     <None Remove="Platforms/iOS/**/*.cs" />
-    <BundleResource Include="Platforms/iOS/Info.plist" LogicalName="Info.plist" Condition="false" />
   </ItemGroup>
 
   <!--
@@ -120,7 +121,7 @@
   </ItemGroup>
 
   <!-- dotnet/runtime#139072: use the last correctly signed runtime for the affected arm64 app build. -->
-  <ItemGroup Condition="'$(NETCoreSdkVersion)' == '10.0.405' and ('$(TargetFramework)' == 'net10.0-ios26.0' and '$(RuntimeIdentifier)' == 'iossimulator-arm64')">
+  <ItemGroup Condition="'$(NETCoreSdkVersion)' == '10.0.405' and (('$(TargetFramework)' == 'net10.0-ios26.0' and '$(RuntimeIdentifier)' == 'iossimulator-arm64') or ('$(TargetFramework)' == 'net10.0-maccatalyst26.0' and '$(RuntimeIdentifier)' == 'maccatalyst-arm64'))">
     <FrameworkReference Update="Microsoft.NETCore.App" RuntimeFrameworkVersion="10.0.15" />
   </ItemGroup>
 

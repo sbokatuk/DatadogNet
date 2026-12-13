@@ -95,7 +95,7 @@ public class ActiveSpanTrackerTests
     }
 
     [Fact]
-    public async Task Does_not_leak_across_threads()
+    public void Does_not_leak_across_threads()
     {
         // [ThreadStatic] rather than AsyncLocal, deliberately: the native scope managers are
         // thread-local, and reporting a span as active on a thread where the SDK's own stack is
@@ -106,13 +106,13 @@ public class ActiveSpanTrackerTests
         {
             Assert.Same(span, ActiveSpanTracker.Current);
 
-            var onAnotherThread = await Task.Factory.StartNew(
-                () => ActiveSpanTracker.Current,
-                CancellationToken.None,
-                TaskCreationOptions.LongRunning,
-                TaskScheduler.Default);
+            IDatadogSpan? onAnotherThread = span;
+            var reader = new Thread(() => onAnotherThread = ActiveSpanTracker.Current);
+            reader.Start();
+            reader.Join();
 
             Assert.Null(onAnotherThread);
+            Assert.Same(span, ActiveSpanTracker.Current);
         }
     }
 

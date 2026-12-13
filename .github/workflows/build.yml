@@ -103,6 +103,10 @@ jobs:
       - name: Pack all packages
         run: ./build/BuildNugets.sh "${{ inputs.version }}"
 
+      - name: Run unit tests
+        if: ${{ inputs.verify }}
+        run: dotnet test tests/DatadogNet.UnitTests --logger 'trx;LogFileName=unit-tests.trx'
+
       - name: Validate packages
         if: ${{ inputs.verify }}
         env:
@@ -326,6 +330,20 @@ jobs:
         with:
           name: nuget-packages
           path: artifacts
+
+      - name: Run the Mac Catalyst checks against the packed packages
+        env:
+          PACKAGE_VERSION: ${{ inputs.version }}
+        run: |
+          cd "${RUNNER_TEMP}/sample-sdk"
+          project="${GITHUB_WORKSPACE}/tests/DatadogNet.DeviceTests"
+          tfm=net10.0-maccatalyst26.0
+          dotnet build "${project}/DatadogNet.DeviceTests.csproj" -c Release -r maccatalyst-arm64 \
+            -p:DatadogDeviceTargetFramework="${tfm}" -p:DatadogPackageVersion="${PACKAGE_VERSION}"
+          app="${project}/bin/Release/${tfm}/maccatalyst-arm64/DatadogNet.DeviceTests.app"
+          codesign --verify --deep --strict "${app}"
+          "${app}/Contents/MacOS/DatadogNet.DeviceTests" 2>&1 | tee "${RUNNER_TEMP}/datadog-catalyst.log"
+          grep -Fq 'DATADOG_E2E_DONE PASS' "${RUNNER_TEMP}/datadog-catalyst.log"
 
       # The sample consumes the packed packages exactly as a user would, so it is the only thing
       # that checks the API is still usable the way the README documents - including DatadogNet.Maui,

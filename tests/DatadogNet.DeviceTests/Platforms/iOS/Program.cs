@@ -28,16 +28,10 @@ public sealed class AppDelegate : UIApplicationDelegate
     {
         // A window is not strictly needed for a headless run, but iOS terminates an app that never
         // presents one, which would look like a crash rather than a failing check.
-        // UIColor.White, not SystemBackground: the app's deployment target is 12.2, matching the
-        // packages, and SystemBackground is iOS 13. Nothing here looks at the window anyway.
         var root = new UIViewController();
         root.View!.BackgroundColor = UIColor.White;
 
-        // UIScreen.MainScreen and this UIWindow constructor are obsoleted from iOS 26 in favour of
-        // the UIWindowScene overloads, which do not exist below iOS 13 - and this app deliberately
-        // deploys to 12.2, matching the packages. CA1422 is therefore correct and unactionable, so
-        // it is suppressed here rather than project-wide: a version-compatibility warning anywhere
-        // else in this harness is worth seeing.
+        // This headless test app uses the application delegate lifecycle and has no window scene.
 #pragma warning disable CA1422
         Window = new UIWindow(UIScreen.MainScreen.Bounds) { RootViewController = root };
 #pragma warning restore CA1422
